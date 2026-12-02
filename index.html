@@ -347,7 +347,7 @@
                 </div>
 
                 <div id="cashPaymentDetailsBlock">
-                    <div style="margin-top: 12px;">Предоплата 5 000 руб.</div>
+                    <div style="margin-top: 12px;">Предоплата 3 000 руб.</div>
                     <div>тел. +7 (985) 128-33-85</div>
                     <div>Ольга К. Т-Банк</div>
                     <div style="margin-top: 10px; font-weight: bold;">Сообщение о назначении платежа указывать не нужно!</div>
@@ -389,7 +389,7 @@
                 </div>
                 <div>
                     <label>Аванс:</label>
-                    <input type="text" id="modalAdvance" value="5000" oninput="updateModalTextContent()">
+                    <input type="text" id="modalAdvance" value="3000" oninput="updateModalTextContent()">
                 </div>
                 <div>
                     <label style="opacity: 0.6;">Заказчик:</label>
@@ -1286,7 +1286,7 @@ function calculate() {
     document.getElementById('printFinalTotal').innerText = finalTotal.toLocaleString();
     
     const advanceInputElem = document.getElementById('modalAdvance');
-    const advanceNumeric = advanceInputElem ? (parseFloat(advanceInputElem.value.replace(/\s+/g, '')) || 0) : 5000;
+    const advanceNumeric = advanceInputElem ? (parseFloat(advanceInputElem.value.replace(/\s+/g, '')) || 0) : 3000;
     const driverCashVal = finalTotal - advanceNumeric;
     
     const driverCashElement = document.getElementById('printDriverCash');
