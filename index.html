@@ -4,24 +4,156 @@
     <meta charset="UTF-8">
     <title>КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ — АтомДомСтрой</title>
     <style>
-        :root { --primary: #2c3e50; --accent: #27ae60; --bg: #f4f4f4; --white: #ffffff; --orange: #e67e22; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--primary); margin: 0; padding: 0; line-height: 1.5; }
+        :root {
+            --primary: #2c3e50;
+            --accent: #27ae60;
+            --bg: #f4f4f4;
+            --white: #ffffff;
+            --orange: #e67e22;
+            --border-color: #dddddd;
+            --border-subtle: #eeeeee;
+            --text-main: #2c3e50;
+            --text-heading: #1e293b;
+            --text-muted: #555555;
+            --bg-settings: #ffffff;
+            --bg-preview-wrap: #525659;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f9fffb;
+            --bg-card-active: #e8f5e9;
+            --bg-input: #ffffff;
+            --bg-readonly: #eeeeee;
+            --bg-client-box: #e8f4fd;
+            --bg-details: #fdfdfd;
+            --bg-cat-header: #f0f2f5;
+            --bg-delivery-box: #ebf2f7;
+            --bg-cashless: #ecf0f1;
+            --bg-show-more: #f8f9fa;
+            --bg-show-more-hover: #e9ecef;
+            --bg-table-head: #f9f9f9;
+            --bg-color-box: #fffdf0;
+            --border-color-box: #f0e68c;
+            --bg-modal-head: #f8f9fa;
+            --bg-modal-textarea: #fafafa;
+            --bg-placeholder: #f0f0f0;
+        }
+
+        body.dark-theme {
+            --primary: #3b82f6;
+            --accent: #22c55e;
+            --bg: #0b1017;
+            --white: #17212b;
+            --orange: #f97316;
+            --border-color: #2b394a;
+            --border-subtle: #24303f;
+            --text-main: #e2e8f0;
+            --text-heading: #f8fafc;
+            --text-muted: #94a3b8;
+            --bg-settings: #131b24;
+            --bg-preview-wrap: #0b1017;
+            --bg-card: #1e2a38;
+            --bg-card-hover: #243242;
+            --bg-card-active: #132a1e;
+            --bg-input: #0e1621;
+            --bg-readonly: #161f29;
+            --bg-client-box: #1b2838;
+            --bg-details: #18222f;
+            --bg-cat-header: #1e2a38;
+            --bg-delivery-box: #182433;
+            --bg-cashless: #1e2a38;
+            --bg-show-more: #1e2a38;
+            --bg-show-more-hover: #263547;
+            --bg-table-head: #1e2a38;
+            --bg-color-box: #292313;
+            --border-color-box: #52441b;
+            --bg-modal-head: #1e2a38;
+            --bg-modal-textarea: #0e1621;
+            --bg-placeholder: #243242;
+        }
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text-main); margin: 0; padding: 0; line-height: 1.5; }
+
+        /* Шапка панели настроек и кнопки темы/снега */
+        .settings-top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            gap: 10px;
+        }
+        .settings-top-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-heading);
+        }
+        .settings-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .theme-toggle-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-heading);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding: 0;
+        }
+        .theme-toggle-btn:hover {
+            background: var(--bg-card-hover);
+        }
+        .theme-toggle-btn svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+        }
+        .theme-toggle-btn.snow-active {
+            border-color: #38bdf8;
+            color: #0284c7;
+            background: #f0f9ff;
+        }
+        body.dark-theme .theme-toggle-btn.snow-active {
+            border-color: #38bdf8;
+            color: #7dd3fc;
+            background: #172a3a;
+        }
+
+        /* Слой снежинок */
+        #snow_canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 950;
+        }
+
         .layout-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 5px; }
-        .layout-card { border: 2px solid #eee; border-radius: 6px; padding: 8px; cursor: pointer; transition: all 0.2s ease; text-align: center; background: #fff; }
-        .layout-card:hover { border-color: var(--accent); background: #f9fffb; }
-        .layout-card.active { border-color: var(--accent); background: #e8f5e9; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .layout-card img { width: 100%; height: 60px; object-fit: contain; margin-bottom: 5px; border-radius: 3px; }
-        .layout-card span { font-size: 11px; font-weight: bold; color: var(--primary); display: block; }
-        .layout-icon-placeholder { height: 60px; display: flex; align-items: center; justify-content: center; background: #f0f0f0; color: #999; font-size: 10px; margin-bottom: 5px; border-radius: 3px; }
+        .layout-card { border: 2px solid var(--border-subtle); border-radius: 6px; padding: 8px; cursor: pointer; transition: all 0.2s ease; text-align: center; background: var(--bg-card); }
+        .layout-card:hover { border-color: var(--accent); background: var(--bg-card-hover); }
+        .layout-card.active, .layout-card.raspashonka-active { border-color: var(--accent); background: var(--bg-card-active); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .layout-card img { width: 100%; height: 60px; object-fit: contain; margin-bottom: 5px; border-radius: 3px; background: #fff; }
+        .layout-card span { font-size: 11px; font-weight: bold; color: var(--text-main); display: block; }
+        .layout-card .sub-hint { font-size: 11px; color: var(--text-muted); font-weight: normal; }
+        .layout-icon-placeholder { height: 60px; display: flex; align-items: center; justify-content: center; background: var(--bg-placeholder); color: var(--text-muted); font-size: 10px; margin-bottom: 5px; border-radius: 3px; }
         
         .main-wrapper { display: flex; height: 100vh; overflow: hidden; }
-        .settings-panel { width: 40%; padding: 20px; overflow-y: auto; background: #fff; border-right: 2px solid #ddd; box-shadow: 2px 0 10px rgba(0,0,0,0.05); }
+        .settings-panel { width: 40%; padding: 20px; overflow-y: auto; background: var(--bg-settings); border-right: 2px solid var(--border-color); box-shadow: 2px 0 10px rgba(0,0,0,0.05); }
         
         .preview-panel { 
             width: 60%; 
             padding: 40px 20px; 
             overflow-y: auto;
-            background: #525659; 
+            background: var(--bg-preview-wrap); 
             display: flex; 
             flex-direction: column; 
             align-items: center; 
@@ -31,6 +163,7 @@
             width: 100%; 
             max-width: 800px; 
             background: var(--white); 
+            color: var(--text-main);
             padding: 40px; 
             box-shadow: 0 0 20px rgba(0,0,0,0.3); 
             border-radius: 4px; 
@@ -42,44 +175,50 @@
             flex-shrink: 0;
         }
 
-        header { border-bottom: 2px solid var(--primary); margin-bottom: 20px; padding-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
+        header { border-bottom: 2px solid var(--text-heading); margin-bottom: 20px; padding-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
         .logo-section { display: flex; align-items: center; gap: 15px; }
         .company-logo { width: 80px; height: 80px; object-fit: contain; }
-        .company-info h1 { font-size: 16px; margin: 0; text-transform: uppercase; color: #7f8c8d; letter-spacing: 1px; }
+        .company-info h1 { font-size: 16px; margin: 0; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; }
         .company-info h2 { font-size: 26px; margin: 0; color: var(--accent); font-weight: 800; line-height: 1.1; }
-        .contacts-top { text-align: right; font-size: 13px; color: #555; }
-        .contacts-top a { color: var(--primary); text-decoration: none; font-weight: bold; }
-        .client-data-input { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px; background: #e8f4fd; padding: 15px; border-radius: 6px; }
-        details { background: #fdfdfd; border: 1px solid #ddd; margin-bottom: 15px; border-radius: 4px; overflow: hidden; }
-        summary { padding: 12px; font-weight: bold; cursor: pointer; background: var(--primary); color: white; list-style: none; outline: none; }
+        .contacts-top { text-align: right; font-size: 13px; color: var(--text-muted); }
+        .contacts-top a, .contacts-top b { color: var(--text-heading); text-decoration: none; font-weight: bold; }
+        .client-data-input { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px; background: var(--bg-client-box); padding: 15px; border-radius: 6px; border: 1px solid var(--border-subtle); }
+        details { background: var(--bg-details); border: 1px solid var(--border-color); margin-bottom: 15px; border-radius: 4px; overflow: hidden; }
+        summary { padding: 12px; font-weight: bold; cursor: pointer; background: #2c3e50; color: white; list-style: none; outline: none; }
+        body.dark-theme summary { background: #1e293b; }
         .content-box { padding: 15px; }
-        .client-info-display { display: block; margin-bottom: 20px; font-size: 16px; border-left: 4px solid var(--accent); padding-left: 15px; }
-        .doc-meta { display: flex; justify-content: space-between; font-size: 14px; color: #7f8c8d; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-        .table-header-print { display: flex; justify-content: space-between; font-weight: bold; padding: 10px 5px; border-bottom: 2px solid #ddd; background: #f9f9f9; font-size: 14px; margin-bottom: 5px; }
-        .print-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 8px 5px; font-size: 14px; gap: 10px; }
+        .client-info-display { display: block; margin-bottom: 20px; font-size: 16px; border-left: 4px solid var(--accent); padding-left: 15px; color: var(--text-main); }
+        .doc-meta { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); margin-bottom: 20px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; }
+        .table-header-print { display: flex; justify-content: space-between; font-weight: bold; padding: 10px 5px; border-bottom: 2px solid var(--border-color); background: var(--bg-table-head); color: var(--text-heading); font-size: 14px; margin-bottom: 5px; }
+        .print-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding: 8px 5px; font-size: 14px; gap: 10px; }
         .print-col-name { flex: 3; }
-        .print-col-qty { width: 80px; text-align: center; color: #555; }
+        .print-col-qty { width: 80px; text-align: center; color: var(--text-muted); }
         .print-col-price { width: 100px; text-align: right; font-weight: bold; }
-        .category-header { background: #f0f2f5; padding: 8px 10px; font-weight: bold; margin-top: 15px; border-left: 3px solid var(--primary); font-size: 14px; }
-        .item { display: flex; flex-direction: column; border-bottom: 1px solid #eee; padding: 6px 5px; gap: 5px; }
+        .category-header { background: var(--bg-cat-header); color: var(--text-heading); padding: 8px 10px; font-weight: bold; margin-top: 15px; border-left: 3px solid var(--primary); font-size: 14px; }
+        .item { display: flex; flex-direction: column; border-bottom: 1px solid var(--border-subtle); padding: 6px 5px; gap: 5px; }
         .item-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; gap: 10px; }
-        input[type="text"], select, input[type="number"], textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit; margin-top: 5px; font-size: 14px; }
-        input::placeholder { color: #aaa; opacity: 1; }
+        input[type="text"], select, input[type="number"], textarea { width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; box-sizing: border-box; font-family: inherit; margin-top: 5px; font-size: 14px; background: var(--bg-input); color: var(--text-main); outline: none; }
+        input[type="text"]:focus, select:focus, input[type="number"]:focus, textarea:focus { border-color: var(--primary); }
+        input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 0.75; }
         .qty-input { width: 45px !important; padding: 4px !important; text-align: center; }
-        .price-input-manual { width: 80px !important; padding: 4px !important; text-align: right; font-weight: bold; border: 1px solid #27ae60; background: #eee; cursor: not-allowed; }
-        .price-input-override { width: 80px !important; padding: 4px !important; text-align: right; border: 1px solid #e67e22; background: #fff; font-weight: bold; }
-        .delivery-section-settings { background: #ebf2f7; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px solid #ddd; }
+        .price-input-manual { width: 80px !important; padding: 4px !important; text-align: right; font-weight: bold; border: 1px solid var(--accent); background: var(--bg-readonly); color: var(--text-main); cursor: not-allowed; }
+        .price-input-override { width: 80px !important; padding: 4px !important; text-align: right; border: 1px solid var(--orange); background: var(--bg-input); color: var(--text-heading); font-weight: bold; }
+        .color-select-wrapper { margin-top: 6px; display: none; padding: 8px; background: var(--bg-color-box); border: 1px solid var(--border-color-box); border-radius: 4px; }
+        .color-select-wrapper label { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 2px; }
+        .delivery-section-settings { background: var(--bg-delivery-box); padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px solid var(--border-color); }
+        .delivery-field-label { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 2px; }
         .btn { border: none; padding: 12px; cursor: pointer; font-weight: bold; text-transform: uppercase; border-radius: 4px; color: white; transition: 0.3s; width: 100%; }
-        .btn-delivery-info { background: #34495e; cursor: default; margin-top: 10px; }
-        .btn-total-info { background: var(--orange); font-size: 18px; margin-top: 10px; cursor: default; }
-        .cashless-settings-row { display: flex; align-items: center; background: #ecf0f1; padding: 10px; margin-top: 8px; border-radius: 4px; gap: 10px; border-left: 4px solid #bdc3c7; }
-        .cashless-row-print { display: none; justify-content: space-between; padding: 4px 0; font-size: 14px; color: #444; font-weight: bold; }
+        .btn-delivery-info { background: #34495e; cursor: default; margin-top: 10px; box-sizing: border-box; }
+        body.dark-theme .btn-delivery-info { background: #1e293b; border: 1px solid var(--border-color); }
+        .btn-total-info { background: var(--orange); font-size: 18px; margin-top: 10px; cursor: default; box-sizing: border-box; }
+        .cashless-settings-row { display: flex; align-items: center; background: var(--bg-cashless); padding: 10px; margin-top: 8px; border-radius: 4px; gap: 10px; border-left: 4px solid var(--border-color); }
+        .cashless-row-print { display: none; justify-content: space-between; padding: 4px 0; font-size: 14px; color: var(--text-main); font-weight: bold; }
         .btn-reset { background: #e74c3c; margin-bottom: 10px; }
-        .btn-hide-prices { background: #7f8c8d; margin-bottom: 5px; }
+        .btn-hide-prices { background: #64748b; margin-bottom: 5px; }
         .btn-print { background: var(--accent); }
         
-        .btn-show-more { background: #f8f9fa; border: 1px solid #ddd; color: #555; font-size: 12px; font-weight: 600; text-transform: none; margin-top: 10px; padding: 8px; border-radius: 4px; text-align: center; cursor: pointer; width: 100%; transition: background 0.2s; }
-        .btn-show-more:hover { background: #e9ecef; }
+        .btn-show-more { background: var(--bg-show-more); border: 1px solid var(--border-color); color: var(--text-muted); font-size: 12px; font-weight: 600; text-transform: none; margin-top: 10px; padding: 8px; border-radius: 4px; text-align: center; cursor: pointer; width: 100%; transition: background 0.2s; }
+        .btn-show-more:hover { background: var(--bg-show-more-hover); }
         .expandable-content { display: none; }
         .expandable-content.expanded { display: block; }
 
@@ -87,43 +226,66 @@
         .btn-client-order { background: #27ae60; font-size: 12px; padding: 12px; }
         .btn-copy-text { background: #d35400; font-size: 12px; padding: 12px; }
 
-        .total-bar { background: var(--primary); color: #fff; padding: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: bold; border-radius: 5px; margin-top: 30px; }
+        .total-bar { background: #2c3e50; color: #fff; padding: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: bold; border-radius: 5px; margin-top: 30px; }
+        body.dark-theme .total-bar { background: #1e3a8a; }
         .price-val { color: var(--orange); }
+        body.dark-theme .price-val { color: #fde047; }
+
+        #extraPaymentBlock { margin-top: 20px; font-size: 14px; line-height: 1.6; color: var(--text-main); padding-left: 5px; }
         
         #layoutPreviewContainer { 
             display: none; 
             text-align: center; 
             margin-top: 30px; 
             margin-bottom: 20px; 
-            border: 1px solid #eee; 
+            border: 1px solid var(--border-subtle); 
+            background: var(--bg-card);
             padding: 10px; 
             border-radius: 6px; 
             break-inside: avoid;
             page-break-inside: avoid;
         }
-        #layoutImage { max-width: 100%; max-height: 400px; height: auto; border-radius: 4px; }
+        #layoutPreviewTitle { font-weight: bold; margin-bottom: 10px; font-size: 14px; color: var(--text-heading); }
+        #layoutImage { max-width: 100%; max-height: 400px; height: auto; border-radius: 4px; background: #fff; }
         
-        .col-header-settings { display: flex; justify-content: flex-end; gap: 10px; font-size: 10px; color: #777; margin-bottom: 5px; padding-right: 5px; }
-        .print-note-box { margin-top: 20px; padding: 10px; border-left: 3px solid #ccc; font-style: italic; font-size: 14px; color: #555; display: none; white-space: pre-wrap; }
+        .col-header-settings { display: flex; justify-content: flex-end; gap: 10px; font-size: 10px; color: var(--text-muted); margin-bottom: 5px; padding-right: 5px; }
+        .print-note-box { margin-top: 20px; padding: 10px; border-left: 3px solid var(--border-color); font-style: italic; font-size: 14px; color: var(--text-muted); display: none; white-space: pre-wrap; }
 
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
-        .modal-container { background: white; width: 95%; max-width: 900px; height: 85vh; border-radius: 8px; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(0,0,0,0.2); overflow: hidden; }
-        .modal-header { padding: 15px 20px; background: #f8f9fa; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
-        .modal-header h3 { margin: 0; font-size: 18px; color: var(--primary); }
-        .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #777; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 15, 25, 0.72); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-container { background: var(--white); width: 95%; max-width: 900px; height: 85vh; border-radius: 8px; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(0,0,0,0.35); overflow: hidden; border: 1px solid var(--border-color); }
+        .modal-header { padding: 15px 20px; background: var(--bg-modal-head); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h3 { margin: 0; font-size: 18px; color: var(--text-heading); }
+        .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted); }
         .modal-body { padding: 20px; overflow-y: auto; flex-grow: 1; display: flex; flex-direction: column; }
-        .modal-footer { padding: 15px 20px; background: #f8f9fa; border-top: 1px solid #ddd; display: flex; justify-content: flex-end; gap: 10px; }
+        .modal-footer { padding: 15px 20px; background: var(--bg-modal-head); border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 10px; }
         .modal-inputs-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 15px; }
-        .modal-inputs-grid div label { font-size: 11px; color: #666; display: block; margin-bottom: 3px; font-weight: bold; }
-        .modal-inputs-grid input { margin-top: 0; padding: 6px; font-size: 13px; }
-        .modal-text-preview { width: 100%; flex-grow: 1; min-height: 420px; font-family: monospace; font-size: 13px; padding: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical; background: #fafafa; }
+        .modal-inputs-grid div label { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 3px; font-weight: bold; }
+        .modal-inputs-grid input { margin-top: 0; padding: 6px; font-size: 13px; background: var(--bg-input); color: var(--text-heading); }
+        .modal-text-preview { width: 100%; flex-grow: 1; min-height: 420px; font-family: monospace; font-size: 13px; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; box-sizing: border-box; resize: vertical; background: var(--bg-modal-textarea); color: var(--text-heading); }
 
         body.hide-prices-active .table-header-print .print-col-price, 
         body.hide-prices-active .print-row .print-col-price { display: none !important; }
 
         @media print {
             @page { margin: 10mm; size: auto; }
-            .settings-panel, .no-print, .modal-overlay, .action-buttons-group { display: none !important; }
+            body, body.dark-theme {
+                --primary: #2c3e50;
+                --accent: #27ae60;
+                --bg: #ffffff;
+                --white: #ffffff;
+                --orange: #e67e22;
+                --border-color: #dddddd;
+                --border-subtle: #eeeeee;
+                --text-main: #2c3e50;
+                --text-heading: #1e293b;
+                --text-muted: #555555;
+                --bg-cat-header: #f0f2f5;
+                --bg-table-head: #f9f9f9;
+                --bg-card: #ffffff;
+                background: #fff !important;
+                color: #2c3e50 !important;
+            }
+            .settings-panel, .no-print, .modal-overlay, .action-buttons-group, #snow_canvas { display: none !important; }
             .preview-panel { padding: 0; background: white; width: 100%; overflow: visible; display: block; }
             .container { box-shadow: none; width: 100%; border: none; min-height: auto; padding: 0; margin: 0; }
             .main-wrapper { display: block; height: auto; overflow: visible; }
@@ -132,22 +294,30 @@
             .table-header-print { background: #eee !important; -webkit-print-color-adjust: exact; }
             .print-row { page-break-inside: avoid; }
             .category-header { page-break-after: avoid; }
-            .total-bar { page-break-inside: avoid; margin-top: 30px; }
+            .total-bar { page-break-inside: avoid; margin-top: 30px; background: #2c3e50 !important; -webkit-print-color-adjust: exact; }
             #extraPaymentBlock { page-break-inside: avoid; }
         }
     </style>
 </head>
 <body>
 
+<canvas id="snow_canvas"></canvas>
+
 <div class="main-wrapper">
     <div class="settings-panel no-print">
-        <h3 style="margin-top:0">Настройка КП</h3>
+        <div class="settings-top-header">
+            <h3>Настройка КП</h3>
+            <div class="settings-top-actions">
+                <button type="button" class="theme-toggle-btn" id="snow_toggle_btn" onclick="toggleSnow()" title="Включить/выключить снег" aria-label="Снег"></button>
+                <button type="button" class="theme-toggle-btn" id="theme_toggle_btn" onclick="toggleTheme()" title="Переключить тему" aria-label="Переключить тему"></button>
+            </div>
+        </div>
         
         <button class="btn btn-reset" onclick="resetCalculator()">ОБНУЛИТЬ РАСЧЁТ</button>
         
         <div style="margin-bottom: 15px;">
             <label style="font-size: 12px; font-weight: bold; color: #e74c3c;">Примечание (скрыто в КП):</label>
-            <textarea id="internalNote" rows="2" placeholder="Заметки для себя..." style="font-size: 12px; border-color: #fab1a0;"></textarea>
+            <textarea id="internalNote" rows="2" placeholder="Заметки для себя..." style="font-size: 12px; border-color: #e74c3c;"></textarea>
         </div>
 
         <div class="client-data-input">
@@ -183,8 +353,8 @@
                     <label class="layout-card" style="display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px;" id="raspashonkaCard">
                         <input type="checkbox" id="raspashonkaCheck" onchange="toggleRaspashonka()" style="width: 18px; height: 18px; margin: 0;">
                         <div>
-                            <span style="font-size: 13px; font-weight: bold; color: var(--primary);">Бытовка РАСПАШОНКА</span>
-                            <span style="font-size: 11px; color: #666; font-weight: normal;">(дверь по центру, окна слева и справа)</span>
+                            <span style="font-size: 13px; font-weight: bold;">Бытовка РАСПАШОНКА</span>
+                            <span class="sub-hint">(дверь по центру, окна слева и справа)</span>
                         </div>
                     </label>
                 </div>
@@ -213,7 +383,7 @@
                     <span style="width:80px; text-align:center">Своя цена</span>
                 </div>
                 <div id="outerFinishListSettings">
-                    <small style="color:gray">Сначала выберите размер в п.1</small>
+                    <small style="color:var(--text-muted)">Сначала выберите размер в п.1</small>
                 </div>
             </div>
         </details>
@@ -227,7 +397,7 @@
                     <span style="width:80px; text-align:center">Своя цена</span>
                 </div>
                 <div id="finishListSettings">
-                    <small style="color:gray">Сначала выберите размер в п.1</small>
+                    <small style="color:var(--text-muted)">Сначала выберите размер в п.1</small>
                 </div>
             </div>
         </details>
@@ -236,7 +406,7 @@
             <summary>5. Дополнительные услуги</summary>
             <div class="content-box">
                 <div id="extraListSettings">
-                    <small style="color:orange">Выберите отделку в п.4</small>
+                    <small style="color:var(--orange)">Выберите отделку в п.4</small>
                 </div>
             </div>
         </details>
@@ -250,22 +420,22 @@
             <div id="deliveryInputs" style="display:none; margin-top: 10px;">
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
                     <div>
-                        <label style="font-size: 11px; color: #555; display: block; margin-bottom: 2px;">База погрузки:</label>
+                        <label class="delivery-field-label">База погрузки:</label>
                         <select id="prodPoint" onchange="calculate()">
                             <option value="shchyolkovo">Щёлково</option>
                         </select>
                     </div>
                     <div>
-                        <label style="font-size: 11px; color: #555; display: block; margin-bottom: 2px;">км (от базы до участка):</label>
+                        <label class="delivery-field-label">км (от базы до участка):</label>
                         <input type="number" id="distance" value="0" min="0" oninput="calculate()" placeholder="КМ">
                     </div>
                 </div>
                 <div style="margin-top:10px;">
-                    <label style="font-size: 12px; color: #555;">Машин:</label>
+                    <label class="delivery-field-label" style="font-size: 12px;">Машин:</label>
                     <input type="number" id="deliveryQty" value="1" min="1" oninput="calculate()" style="margin-top: 5px;">
                 </div>
             </div>
-            <div class="btn btn-delivery-info">Доставка: <input type="number" id="deliveryPriceManual" value="0" oninput="calculate()" class="price-input-manual" style="margin-left:10px; background: #fff; cursor: text;" readonly="false"> р.</div>
+            <div class="btn btn-delivery-info">Доставка: <input type="number" id="deliveryPriceManual" value="0" oninput="calculate()" class="price-input-manual" style="margin-left:10px; background: var(--bg-input); cursor: text;" readonly="false"> р.</div>
         </div>
 
         <div style="margin-top: 15px;">
@@ -329,10 +499,10 @@
             </div>
 
             <div id="printTableBody">
-                <div style="text-align:center; color:#999; padding:20px;">Позиции не выбраны</div>
+                <div style="text-align:center; color:var(--text-muted); padding:20px;">Позиции не выбраны</div>
             </div>
 
-            <div id="extraPaymentBlock" style="margin-top: 20px; font-size: 14px; line-height: 1.6; color: #333; padding-left: 5px;">
+            <div id="extraPaymentBlock">
                 <div class="price-line">Стоимость бытовки <span id="printGoodsTotal">0</span> руб.</div>
                 <div id="deliveryInfoPrint" style="display:none;" class="price-line">Доставка <span id="deliveryPrice"></span></div>
                 <div class="price-line">Итого: <span id="printFinalTotal">0</span> руб.</div>
@@ -358,7 +528,7 @@
             <div id="dispNote" class="print-note-box"></div>
 
             <div id="layoutPreviewContainer">
-                <div style="font-weight:bold; margin-bottom:10px; font-size:14px; color:#2c3e50;">СХЕМА ПЛАНИРОВКИ:</div>
+                <div id="layoutPreviewTitle">СХЕМА ПЛАНИРОВКИ:</div>
                 <img id="layoutImage" src="" alt="Планировка">
             </div>
 
@@ -392,16 +562,16 @@
                     <input type="text" id="modalAdvance" value="3000" oninput="updateModalTextContent()">
                 </div>
                 <div>
-                    <label style="opacity: 0.6;">Заказчик:</label>
-                    <input type="text" id="modalClientName" value="" placeholder="ФИО заказчика" oninput="updateModalTextContent()" style="background: #fdfdfd; opacity: 0.85;">
+                    <label style="opacity: 0.8;">Заказчик:</label>
+                    <input type="text" id="modalClientName" value="" placeholder="ФИО заказчика" oninput="updateModalTextContent()">
                 </div>
                 <div>
-                    <label style="opacity: 0.6;">Телефон:</label>
-                    <input type="text" id="modalClientPhone" value="" placeholder="Контактный номер" oninput="updateModalTextContent()" style="background: #fdfdfd; opacity: 0.85;">
+                    <label style="opacity: 0.8;">Телефон:</label>
+                    <input type="text" id="modalClientPhone" value="" placeholder="Контактный номер" oninput="updateModalTextContent()">
                 </div>
                 <div>
-                    <label style="opacity: 0.6;">Адрес:</label>
-                    <input type="text" id="modalClientAddr" value="" placeholder="Адрес объекта" oninput="updateModalTextContent()" style="background: #fdfdfd; opacity: 0.85;">
+                    <label style="opacity: 0.8;">Адрес:</label>
+                    <input type="text" id="modalClientAddr" value="" placeholder="Адрес объекта" oninput="updateModalTextContent()">
                 </div>
             </div>
             <textarea id="modalTextPreview" class="modal-text-preview"></textarea>
@@ -414,6 +584,266 @@
 </div>
 
 <script>
+/* ТЁМНАЯ ТЕМА */
+const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const SUN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const SNOW_BTN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><polyline points="9 4 12 7 15 4"/><polyline points="15 20 12 17 9 20"/><polyline points="4 9 7 12 4 15"/><polyline points="20 15 17 12 20 9"/></svg>';
+
+function applyTheme(isDark) {
+    document.body.classList.toggle('dark-theme', isDark);
+    const btn = document.getElementById('theme_toggle_btn');
+    if (btn) {
+        btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+        btn.title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
+    }
+}
+
+function toggleTheme() {
+    const isDark = !document.body.classList.contains('dark-theme');
+    localStorage.setItem('ads_dark_theme', isDark ? '1' : '0');
+    applyTheme(isDark);
+}
+
+/* НОВОГОДНИЕ СНЕЖИНКИ (8 УЗОРОВ, ПЛАВНОЕ ЗАТУХАНИЕ К СЕРЕДИНЕ ЭКРАНА) */
+let snowEnabled = true;
+let snowAnimId = null;
+let snowflakes = [];
+
+function applySnowState(enabled) {
+    snowEnabled = enabled;
+    const btn = document.getElementById('snow_toggle_btn');
+    const canvas = document.getElementById('snow_canvas');
+    if (btn) {
+        btn.innerHTML = SNOW_BTN_SVG;
+        btn.classList.toggle('snow-active', enabled);
+        btn.title = enabled ? 'Выключить снег' : 'Включить снег';
+    }
+    if (!canvas) return;
+    if (enabled) {
+        canvas.style.display = 'block';
+        startSnow();
+    } else {
+        canvas.style.display = 'none';
+        if (snowAnimId) {
+            cancelAnimationFrame(snowAnimId);
+            snowAnimId = null;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+}
+
+function toggleSnow() {
+    const next = !snowEnabled;
+    localStorage.setItem('ads_snow_enabled', next ? '1' : '0');
+    applySnowState(next);
+}
+
+function drawSnowflakePattern(ctx, pattern, r) {
+    ctx.beginPath();
+    switch (pattern) {
+        case 0: {
+            for (let i = 0; i < 6; i++) {
+                const a = (i * Math.PI) / 3;
+                const cos = Math.cos(a), sin = Math.sin(a);
+                ctx.moveTo(0, 0);
+                ctx.lineTo(cos * r, sin * r);
+                const bx = cos * r * 0.62, by = sin * r * 0.62;
+                const bLen = r * 0.34;
+                ctx.moveTo(bx, by);
+                ctx.lineTo(bx + Math.cos(a + 0.55) * bLen, by + Math.sin(a + 0.55) * bLen);
+                ctx.moveTo(bx, by);
+                ctx.lineTo(bx + Math.cos(a - 0.55) * bLen, by + Math.sin(a - 0.55) * bLen);
+            }
+            break;
+        }
+        case 1: {
+            for (let i = 0; i < 6; i++) {
+                const a = (i * Math.PI) / 3;
+                const cos = Math.cos(a), sin = Math.sin(a);
+                ctx.moveTo(0, 0);
+                ctx.lineTo(cos * r, sin * r);
+                [0.45, 0.75].forEach((pos, idx) => {
+                    const bx = cos * r * pos, by = sin * r * pos;
+                    const bLen = r * (idx === 0 ? 0.32 : 0.22);
+                    ctx.moveTo(bx, by);
+                    ctx.lineTo(bx + Math.cos(a + 0.6) * bLen, by + Math.sin(a + 0.6) * bLen);
+                    ctx.moveTo(bx, by);
+                    ctx.lineTo(bx + Math.cos(a - 0.6) * bLen, by + Math.sin(a - 0.6) * bLen);
+                });
+            }
+            break;
+        }
+        case 2: {
+            for (let i = 0; i < 6; i++) {
+                const a = (i * Math.PI) / 3;
+                const aNext = ((i + 1) * Math.PI) / 3;
+                ctx.moveTo(0, 0);
+                ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+                ctx.moveTo(Math.cos(a) * r * 0.52, Math.sin(a) * r * 0.52);
+                ctx.lineTo(Math.cos(aNext) * r * 0.52, Math.sin(aNext) * r * 0.52);
+            }
+            break;
+        }
+        case 3: {
+            for (let i = 0; i < 8; i++) {
+                const a = (i * Math.PI) / 4;
+                const len = i % 2 === 0 ? r : r * 0.58;
+                ctx.moveTo(0, 0);
+                ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len);
+            }
+            break;
+        }
+        case 4: {
+            for (let i = 0; i < 6; i++) {
+                const a = (i * Math.PI) / 3;
+                const cos = Math.cos(a), sin = Math.sin(a);
+                ctx.moveTo(0, 0);
+                ctx.lineTo(cos * r * 0.85, sin * r * 0.85);
+                const cx = cos * r * 0.78, cy = sin * r * 0.78;
+                const d = r * 0.24;
+                ctx.moveTo(cx + cos * d, cy + sin * d);
+                ctx.lineTo(cx + Math.cos(a + Math.PI / 2) * d * 0.7, cy + Math.sin(a + Math.PI / 2) * d * 0.7);
+                ctx.lineTo(cx - cos * d, cy - sin * d);
+                ctx.lineTo(cx - Math.cos(a + Math.PI / 2) * d * 0.7, cy - Math.sin(a + Math.PI / 2) * d * 0.7);
+                ctx.closePath();
+            }
+            break;
+        }
+        case 5: {
+            for (let i = 0; i < 6; i++) {
+                const a = (i * Math.PI) / 3;
+                const cos = Math.cos(a), sin = Math.sin(a);
+                const mx = cos * r * 0.68, my = sin * r * 0.68;
+                ctx.moveTo(0, 0);
+                ctx.lineTo(mx, my);
+                ctx.lineTo(mx + Math.cos(a + 0.45) * r * 0.35, my + Math.sin(a + 0.45) * r * 0.35);
+                ctx.moveTo(mx, my);
+                ctx.lineTo(mx + Math.cos(a - 0.45) * r * 0.35, my + Math.sin(a - 0.45) * r * 0.35);
+            }
+            break;
+        }
+        case 6: {
+            ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+            for (let i = 0; i < 6; i++) {
+                const a = (i * Math.PI) / 3;
+                ctx.moveTo(Math.cos(a) * r * 0.28, Math.sin(a) * r * 0.28);
+                ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+                const bx = Math.cos(a) * r * 0.68, by = Math.sin(a) * r * 0.68;
+                ctx.moveTo(bx, by);
+                ctx.lineTo(bx + Math.cos(a + 0.65) * r * 0.26, by + Math.sin(a + 0.65) * r * 0.26);
+                ctx.moveTo(bx, by);
+                ctx.lineTo(bx + Math.cos(a - 0.65) * r * 0.26, by + Math.sin(a - 0.65) * r * 0.26);
+            }
+            break;
+        }
+        default: {
+            for (let i = 0; i < 6; i++) {
+                const a = (i * Math.PI) / 3;
+                const aNext = ((i + 1) * Math.PI) / 3;
+                ctx.moveTo(0, 0);
+                ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+                ctx.moveTo(Math.cos(a) * r * 0.38, Math.sin(a) * r * 0.38);
+                ctx.lineTo(Math.cos(aNext) * r * 0.38, Math.sin(aNext) * r * 0.38);
+                ctx.moveTo(Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.72);
+                ctx.lineTo(Math.cos(aNext) * r * 0.72, Math.sin(aNext) * r * 0.72);
+            }
+            break;
+        }
+    }
+    ctx.stroke();
+}
+
+function createSnowflake(w, h, startRandomY) {
+    const maxDepth = h * (0.50 + Math.random() * 0.14);
+    return {
+        x: Math.random() * w,
+        y: startRandomY ? Math.random() * maxDepth : -12 - Math.random() * 60,
+        r: 4.5 + Math.random() * 4.2,
+        speedY: 0.35 + Math.random() * 0.55,
+        swayAmp: 0.25 + Math.random() * 0.45,
+        swayFreq: 0.008 + Math.random() * 0.012,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.014,
+        pattern: Math.floor(Math.random() * 8),
+        baseAlpha: 0.55 + Math.random() * 0.35,
+        maxDepth: maxDepth
+    };
+}
+
+function startSnow() {
+    const canvas = document.getElementById('snow_canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.removeEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', resizeCanvas);
+
+    const count = Math.min(48, Math.max(28, Math.floor(window.innerWidth / 36)));
+    if (snowflakes.length === 0) {
+        for (let i = 0; i < count; i++) {
+            snowflakes.push(createSnowflake(canvas.width, canvas.height, true));
+        }
+    }
+
+    if (snowAnimId) cancelAnimationFrame(snowAnimId);
+
+    function animate() {
+        if (!snowEnabled) return;
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const isDark = document.body.classList.contains('dark-theme');
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        for (let i = 0; i < snowflakes.length; i++) {
+            const f = snowflakes[i];
+            f.y += f.speedY;
+            f.phase += f.swayFreq;
+            f.x += Math.sin(f.phase) * f.swayAmp;
+            f.rot += f.rotSpeed;
+
+            const progress = f.y / f.maxDepth;
+            let fade = 1;
+            if (f.y < 25) {
+                fade = Math.max(0, (f.y + 15) / 40);
+            } else if (progress > 0.58) {
+                fade = Math.max(0, 1 - (progress - 0.58) / 0.42);
+            }
+
+            if (progress >= 1 || f.x < -20 || f.x > w + 20) {
+                snowflakes[i] = createSnowflake(w, h, false);
+                continue;
+            }
+
+            const alpha = f.baseAlpha * fade;
+            if (alpha <= 0.01) continue;
+
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.lineWidth = f.r > 7 ? 1.2 : 1.0;
+            ctx.strokeStyle = isDark
+                ? `rgba(241, 245, 249, ${alpha.toFixed(3)})`
+                : `rgba(96, 165, 250, ${(alpha * 0.85).toFixed(3)})`;
+            drawSnowflakePattern(ctx, f.pattern, f.r);
+            ctx.restore();
+        }
+
+        snowAnimId = requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+
 function roundTo100(val) {
     if (val === "" || val === null) return "";
     return Math.round(parseFloat(val) / 100) * 100;
@@ -560,17 +990,16 @@ function selectLayout(id, element) {
 function toggleRaspashonka() {
     const isChecked = document.getElementById('raspashonkaCheck').checked;
     const card = document.getElementById('raspashonkaCard');
-    if (isChecked) {
-        card.style.background = '#e8f5e9';
-        card.style.borderColor = 'var(--accent)';
-    } else {
-        card.style.background = '#fff';
-        card.style.borderColor = '#eee';
-    }
+    card.classList.toggle('raspashonka-active', isChecked);
     calculate();
 }
 
-window.onload = function() { 
+window.onload = function() {
+    const savedTheme = localStorage.getItem('ads_dark_theme') === '1';
+    applyTheme(savedTheme);
+    const savedSnow = localStorage.getItem('ads_snow_enabled');
+    applySnowState(savedSnow === null ? true : savedSnow === '1');
+
     initLayoutGrid(); 
     handleSizeChange(); 
     const todayStr = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -630,7 +1059,7 @@ function updateOuterFinishOptions() {
     container.innerHTML = '';
 
     if (!size) {
-        container.innerHTML = '<small style="color:gray">Сначала выберите размер в п.1</small>';
+        container.innerHTML = '<small style="color:var(--text-muted)">Сначала выберите размер в п.1</small>';
         return;
     }
 
@@ -663,8 +1092,8 @@ function updateOuterFinishOptions() {
         let colorBlockHtml = '';
         if (item.isColored) {
             colorBlockHtml = `
-            <div id="proflistColorSelectWrapper" style="margin-top: 6px; display: none; padding: 8px; background: #fffdf0; border: 1px solid #f0e68c; border-radius: 4px;">
-                <label style="font-size: 11px; color: #666; display: block; margin-bottom: 2px;">Выберите цвет профлиста:</label>
+            <div id="proflistColorSelectWrapper" class="color-select-wrapper">
+                <label>Выберите цвет профлиста:</label>
                 <select id="proflistColorSelect" onchange="handleColorSelectChange()">
                     <option value="Графит" selected>Графит</option>
                     <option value="Светло-серый">Светло-серый</option>
@@ -764,7 +1193,7 @@ function updateFinishOptions() {
         container.innerHTML += insulationHtml;
 
     } else {
-        container.innerHTML = '<small style="color:gray">Сначала выберите размер в п.1</small>';
+        container.innerHTML = '<small style="color:var(--text-muted)">Сначала выберите размер в п.1</small>';
     }
 }
 
@@ -874,7 +1303,7 @@ function renderExtras() {
     const size = document.getElementById('sizeSelect').value;
 
     if (!size) {
-        container.innerHTML = '<small style="color:orange">Выберите отделку в п.4</small>';
+        container.innerHTML = '<small style="color:var(--orange)">Выберите отделку в п.4</small>';
         return;
     }
 
@@ -1111,7 +1540,7 @@ function calculate() {
     let html = "";
 
     if (!sizeVal || (!finishObj && !outerFinishObj && !isOrgalitTransferred)) {
-        printTable.innerHTML = '<div style="text-align:center; color:#999; padding:20px;">Позиции не выбраны</div>';
+        printTable.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:20px;">Позиции не выбраны</div>';
     } else {
         const allExtras = Array.from(document.querySelectorAll('.price-check:checked:not(.finish-box):not(.insulation-box):not(.outer-finish-box)'));
 
